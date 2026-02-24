@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>XCR Air Fork - Clean & Regrease Guide (Mobile)</title>
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#171a21;
+      --muted:#aeb7c6;
+      --text:#eef2f7;
+      --accent:#5fb3ff;
+      --accent2:#8dffb6;
+      --warn:#ffb454;
+      --danger:#ff6b6b;
+      --line:#2a3140;
+      --shadow: 0 10px 28px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:linear-gradient(180deg,#0d1015,#121722 35%,#0f1115);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    .wrap{
+      width:min(100%, 760px);
+      margin:0 auto;
+      padding:14px 12px 90px;
+    }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(95,179,255,.12), rgba(141,255,182,.05));
+      border:1px solid var(--line);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .hero h1{
+      margin:0 0 8px;
+      font-size:1.12rem;
+      line-height:1.2;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+    .badge{
+      font-size:.78rem;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#111621;
+      color:#d9e2f0;
+    }
+    .badge.warn{
+      border-color:#614420;
+      background:#221b11;
+      color:#ffd8a8;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      margin:12px 0;
+      overflow:hidden;
+    }
+    .card-header{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .step-num{
+      min-width:28px;
+      height:28px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:rgba(95,179,255,.15);
+      border:1px solid rgba(95,179,255,.4);
+      color:#cfe8ff;
+      font-weight:700;
+      font-size:.88rem;
+    }
+    .card-header h2{
+      margin:0;
+      font-size:1rem;
+      line-height:1.2;
+    }
+    .card-body{
+      padding:12px 14px 14px;
+    }
+    .card-body p{
+      margin:0 0 10px;
+      color:#dde5f3;
+    }
+    .card-body p:last-child{margin-bottom:0}
+    .muted{ color:var(--muted); }
+    .small{ font-size:.9rem; }
+
+    .warning{
+      border-left:4px solid var(--warn);
+      background:rgba(255,180,84,.08);
+      padding:10px 10px 10px 12px;
+      border-radius:12px;
+      margin:10px 0;
+      color:#ffe4bf;
+    }
+    .danger{
+      border-left:4px solid var(--danger);
+      background:rgba(255,107,107,.08);
+      padding:10px 10px 10px 12px;
+      border-radius:12px;
+      margin:10px 0;
+      color:#ffd2d2;
+    }
+
+    ul.check{
+      list-style:none;
+      padding:0;
+      margin:8px 0 0;
+    }
+    ul.check li{
+      position:relative;
+      padding-left:24px;
+      margin:8px 0;
+      color:#e8eef9;
+    }
+    ul.check li::before{
+      content:"✓";
+      position:absolute;
+      left:0;
+      top:0;
+      color:var(--accent2);
+      font-weight:700;
+    }
+
+    ul.dot{
+      margin:8px 0 0 18px;
+      padding:0;
+      color:#e5ecf8;
+    }
+    ul.dot li{ margin:8px 0; }
+
+    .image-panel{
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#10141c;
+      overflow:hidden;
+      margin:8px 0 10px;
+    }
+    .image-panel .img-wrap{
+      position:relative;
+      width:100%;
+      aspect-ratio: 4 / 3;
+      background:#0b0f16;
+    }
+    .image-panel img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      background:#dcdcdc;
+    }
+    .image-panel .caption{
+      padding:10px 12px;
+      color:var(--muted);
+      font-size:.88rem;
+      border-top:1px solid var(--line);
+    }
+
+    .zoom-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:10px 0 0;
+    }
+    .zoom-btn{
+      border:1px solid #314055;
+      background:#111a26;
+      color:#dbe9ff;
+      border-radius:12px;
+      padding:8px 10px;
+      font-size:.86rem;
+      cursor:pointer;
+      touch-action:manipulation;
+    }
+    .zoom-btn:active{
+      transform:translateY(1px);
+    }
+
+    .callout-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+      margin-top:10px;
+    }
+    .callout{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      background:#111620;
+    }
+    .callout b{ color:#dff0ff; }
+    .callout .loc{ color:var(--accent); }
+
+    .footer-note{
+      margin-top:14px;
+      color:#9fb0c9;
+      font-size:.88rem;
+      text-align:center;
+    }
+
+    /* Floating quick nav */
+    .quick-nav{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(12,15,21,.84);
+      backdrop-filter: blur(10px);
+      border-top:1px solid rgba(255,255,255,.06);
+      z-index:40;
+    }
+    .quick-nav-inner{
+      width:min(100%, 760px);
+      margin:0 auto;
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      scrollbar-width:none;
+    }
+    .quick-nav-inner::-webkit-scrollbar{display:none}
+    .quick-nav a{
+      text-decoration:none;
+      color:#d5e4fb;
+      border:1px solid #2b3648;
+      background:#121926;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:.82rem;
+      white-space:nowrap;
+    }
+
+    /* Zoom modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(3,6,10,.88);
+      display:none;
+      z-index:99;
+      padding:12px;
+    }
+    .modal.show{ display:block; }
+    .modal-card{
+      width:min(100%, 900px);
+      height:min(86vh, 760px);
+      margin:0 auto;
+      background:#0f141d;
+      border:1px solid #293447;
+      border-radius:16px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:var(--shadow);
+    }
+    .modal-head{
+      padding:10px 12px;
+      border-bottom:1px solid #293447;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      background:#121a26;
+    }
+    .modal-title{
+      font-weight:600;
+      font-size:.95rem;
+      color:#e9f2ff;
+    }
+    .modal-close{
+      border:1px solid #3a465d;
+      background:#141d2b;
+      color:#dce9ff;
+      border-radius:10px;
+      padding:7px 10px;
+      cursor:pointer;
+      font-size:.85rem;
+    }
+    .modal-body{
+      position:relative;
+      flex:1;
+      overflow:hidden;
+      background:#0b1018;
+    }
+    .zoom-stage{
+      width:100%;
+      height:100%;
+      position:relative;
+      overflow:hidden;
+    }
+    .zoom-stage img{
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transform-origin:center center;
+      transition:transform .2s ease;
+      user-select:none;
+      -webkit-user-drag:none;
+      background:#dcdcdc;
+    }
+
+    .modal-foot{
+      border-top:1px solid #293447;
+      padding:10px 12px;
+      color:#b4c2d9;
+      font-size:.9rem;
+      background:#111926;
+    }
+
+    @media (min-width: 640px){
+      .callout-grid{ grid-template-columns:1fr 1fr; }
+      .hero h1{ font-size:1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <h1>XCR 32 Air Fork — Lower-Leg Clean & Regrease (Phone Guide)</h1>
+      <p>
+        This guide is for a <b>basic lower-leg service</b> (cleaning + fresh grease/lube), using your exploded-view image for orientation.
+        It does <b>not</b> cover full damper cartridge rebuild or air spring rebuild.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Phone-friendly</span>
+        <span class="badge">Uses your image</span>
+        <span class="badge">Step-by-step</span>
+        <span class="badge warn">Release air first</span>
+      </div>
+    </section>
+
+    <section class="card" id="img-map">
+      <div class="card-header">
+        <div class="step-num">📍</div>
+        <h2>Your image map (tap zoom buttons)</h2>
+      </div>
+      <div class="card-body">
+        <div class="image-panel">
+          <div class="img-wrap">
+            <!-- Put your image in same folder and rename if needed -->
+            <img id="mainDiagram" src="./fork_exploded.png" alt="Fork exploded view diagram" />
+          </div>
+          <div class="caption">
+            Image path is currently: <code>./fork_exploded.png</code><br>
+            If your file has a different name, change the <code>src</code> in the HTML.
+          </div>
+        </div>
+
+        <div class="zoom-buttons">
+          <button class="zoom-btn" onclick="openZoom('Top-center assembly (likely top cap / adjuster parts)', 53, 19, 3.1, 'This region shows small upper assemblies. Depending on fork version, one side may be part of the top adjuster/cap system.')">Top-center zoom</button>
+          <button class="zoom-btn" onclick="openZoom('Top-right assembly (another upper cap assembly)', 80, 14, 3.2, 'Another upper assembly group. Do not disassemble these unless you have the exact manual for your version.')">Top-right zoom</button>
+          <button class="zoom-btn" onclick="openZoom('Center (stanchions + crown + lower area relationship)', 50, 54, 2.1, 'This is the main structure: stanchions (upper tubes), crown, and lowers (outer legs).')">Center zoom</button>
+          <button class="zoom-btn" onclick="openZoom('Lower-center (lowers + bottom hardware area)', 42, 68, 2.7, 'This area is most relevant for a lower-leg service: lowers and bottom hardware/bolts region.')">Lower-center zoom</button>
+          <button class="zoom-btn" onclick="openZoom('Lower-left (rod/lockout/damper-looking assembly)', 17, 73, 2.8, 'This looks like a cartridge/rod style assembly area. Usually not needed for basic lower-leg cleaning/regrease.')">Lower-left zoom</button>
+          <button class="zoom-btn" onclick="openZoom('Mid-upper long internals (spring/shaft area)', 43, 34, 2.4, 'Long internal shaft/spring pieces shown here are internal assemblies. Avoid opening unless doing a full model-specific service.')">Mid-upper zoom</button>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout">
+            <b>Most important for your service:</b><br>
+            <span class="loc">Center + lower-center</span> → lowers, stanchions, seals, bottom bolts.
+          </div>
+          <div class="callout">
+            <b>Usually NOT needed for basic service:</b><br>
+            <span class="loc">Top-right / top-center / lower-left internals</span> unless doing advanced rebuild.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s0">
+      <div class="card-header">
+        <div class="step-num">0</div>
+        <h2>Before you start (important safety)</h2>
+      </div>
+      <div class="card-body">
+        <div class="danger">
+          <b>Release all air pressure first</b> from the air spring side before loosening any internal/top parts.
+          Never crack open pressurized fork components.
+        </div>
+        <div class="warning">
+          This guide is for a <b>lower-leg clean + regrease/lube refresh</b>. If you want to service the damper cartridge or air spring internals,
+          use the exact manual for your exact XCR model/year/version.
+        </div>
+        <ul class="check">
+          <li>Take photos during disassembly (phone pictures help a lot).</li>
+          <li>Keep left/right parts separated.</li>
+          <li>Work clean — dirt inside seals will ruin the service.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="s1">
+      <div class="card-header">
+        <div class="step-num">1</div>
+        <h2>Tools & supplies</h2>
+      </div>
+      <div class="card-body">
+        <p>Prepare the basics for a lower-leg service:</p>
+        <ul class="dot">
+          <li>Allen keys (common sizes used on fork bottom bolts/top hardware)</li>
+          <li>Shock pump (to re-inflate after service)</li>
+          <li>Plastic/rubber mallet (gentle taps)</li>
+          <li>Clean lint-free rags / paper towels</li>
+          <li>Isopropyl alcohol or bike-safe cleaner (for dirt cleanup)</li>
+          <li>Suspension grease (for seals/foam rings/light coating)</li>
+          <li>Correct suspension lube oil (if your procedure uses lower-leg oil)</li>
+          <li>Small syringe / measuring cup (for exact oil amount)</li>
+          <li>Nitrile gloves (optional but nice)</li>
+        </ul>
+        <p class="small muted">
+          Oil weight and amount vary by version. If you don’t have the exact service data, do a conservative clean + regrease of seals/foam rings and lower-leg lube only.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s2">
+      <div class="card-header">
+        <div class="step-num">2</div>
+        <h2>Identify the service area on your diagram</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          For a lower-leg service, focus on the relationship between:
+        </p>
+        <ul class="check">
+          <li><b>Stanchions</b> (the upper tubes)</li>
+          <li><b>Lowers</b> (outer leg casting with arch)</li>
+          <li><b>Dust seals / wipers</b> at the top of the lowers</li>
+          <li><b>Bottom bolts/hardware</b> under the fork legs</li>
+        </ul>
+
+        <div class="zoom-buttons">
+          <button class="zoom-btn" onclick="openZoom('Center structure (stanchions + crown + lowers)', 50, 54, 2.1, 'This is your main lower-leg service area.')">Zoom center now</button>
+          <button class="zoom-btn" onclick="openZoom('Lower-center hardware area', 42, 68, 2.7, 'Bottom hardware/bolt area is where you usually loosen fasteners before removing lowers.')">Zoom lower-center now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s3">
+      <div class="card-header">
+        <div class="step-num">3</div>
+        <h2>Remove wheel + brake caliper (and fender if installed)</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Remove anything attached to the lowers so the lowers can slide off cleanly.
+        </p>
+        <ul class="dot">
+          <li>Front wheel out</li>
+          <li>Brake caliper off the fork (don’t let it hang by hose — tie it up)</li>
+          <li>Fender / hose guides if they block removal</li>
+        </ul>
+        <p class="small muted">
+          Keep axle parts and caliper bolts together so nothing gets mixed up.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s4">
+      <div class="card-header">
+        <div class="step-num">4</div>
+        <h2>Release air from the air side (fully)</h2>
+      </div>
+      <div class="card-body">
+        <div class="danger">
+          This step matters. The fork must not be pressurized when you proceed.
+        </div>
+        <ul class="check">
+          <li>Remove cap covering the Schrader valve (air side top).</li>
+          <li>Use a small tool to press valve core and release all air.</li>
+          <li>Cycle the fork gently a few times to make sure pressure is gone.</li>
+          <li>Verify pressure = 0 with your shock pump (recommended).</li>
+        </ul>
+        <p class="small muted">
+          On many XCR Air forks, the air valve is at the top of one leg (often left side when sitting on bike).
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s5">
+      <div class="card-header">
+        <div class="step-num">5</div>
+        <h2>Loosen bottom bolts and free the shafts</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Turn the fork upside down or secure it safely. Loosen the bottom bolts under each leg (or the bottom hardware that retains the internals).
+        </p>
+        <ul class="dot">
+          <li>Loosen each bottom fastener a few turns first (don’t remove fully yet).</li>
+          <li>Use a soft mallet to gently tap the fastener/shaft end to unseat the shaft from the lower leg.</li>
+          <li>Then remove the fasteners completely.</li>
+        </ul>
+        <div class="warning">
+          A small amount of dirty oil/lube may come out here. Put a rag/tray under the fork.
+        </div>
+
+        <div class="zoom-buttons">
+          <button class="zoom-btn" onclick="openZoom('Lower-center bottom hardware area', 42, 68, 2.7, 'This region corresponds to the lowers and bottom hardware area relevant to this step.')">Zoom this step area</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s6">
+      <div class="card-header">
+        <div class="step-num">6</div>
+        <h2>Slide off the lowers</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Hold the fork carefully and slide the lower legs downward off the stanchions.
+        </p>
+        <ul class="check">
+          <li>Pull straight and slowly</li>
+          <li>Catch old lube/oil that drains out</li>
+          <li>Do not scratch the stanchions</li>
+        </ul>
+        <p class="small muted">
+          This is where most of the dirty lower-leg lube contamination is removed during a basic service.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s7">
+      <div class="card-header">
+        <div class="step-num">7</div>
+        <h2>Clean the lowers, wipers, and foam rings</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Clean inside the lowers and the seal area thoroughly.
+        </p>
+        <ul class="dot">
+          <li>Wipe old dirty oil/grease from inside both lowers</li>
+          <li>Clean around dust wipers (top of lowers)</li>
+          <li>If foam rings are present under the wipers, remove/clean them gently</li>
+          <li>Inspect for metal flakes (a few dark particles = normal dirt; shiny metal = concern)</li>
+        </ul>
+        <div class="warning">
+          Do not use sharp metal tools around dust wipers or stanchions.
+        </div>
+        <p class="small muted">
+          If dust wipers are torn/hard/cracked, replace them instead of only cleaning.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s8">
+      <div class="card-header">
+        <div class="step-num">8</div>
+        <h2>Regrease correctly (where grease goes)</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          For a lower-leg service, apply grease mainly to the seal area and a light film where needed.
+        </p>
+        <ul class="check">
+          <li><b>Foam rings:</b> soak lightly with suspension oil (or grease as recommended for your routine)</li>
+          <li><b>Dust wiper lips:</b> apply a thin layer of suspension grease</li>
+          <li><b>Stanchions:</b> very light film only (not thick packing)</li>
+          <li><b>Inside lowers:</b> light smear only where bushings/seal entry needs lubrication</li>
+        </ul>
+
+        <div class="danger">
+          Do NOT pack the lowers full of grease. Too much grease can cause poor movement and mess.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s9">
+      <div class="card-header">
+        <div class="step-num">9</div>
+        <h2>Add lower-leg lube (if your version uses it)</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Many forks use a small measured amount of lube oil in the lowers after reassembly (or just before fully seating the lowers).
+        </p>
+        <ul class="dot">
+          <li>Use only suspension oil / correct spec for your fork family</li>
+          <li>Measure carefully with syringe or measuring cup</li>
+          <li>Add the correct amount to each leg as specified for your version</li>
+        </ul>
+        <p class="small muted">
+          If you do not know the exact amount for your exact version/year, stop here and look up the proper service data before adding oil.
+          A clean + regrease without random oil guessing is safer than overfilling.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s10">
+      <div class="card-header">
+        <div class="step-num">10</div>
+        <h2>Reinstall lowers and tighten bottom hardware</h2>
+      </div>
+      <div class="card-body">
+        <ul class="check">
+          <li>Slide lowers back on carefully and evenly</li>
+          <li>Make sure both shafts align into their holes</li>
+          <li>Install bottom bolts/hardware by hand first</li>
+          <li>Tighten to the correct torque (use model-specific torque if possible)</li>
+        </ul>
+        <div class="warning">
+          Do not overtighten bottom bolts. Stripping fork hardware is easy and expensive.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s11">
+      <div class="card-header">
+        <div class="step-num">11</div>
+        <h2>Reinflate and function check</h2>
+      </div>
+      <div class="card-body">
+        <ul class="dot">
+          <li>Reinstall brake caliper and wheel</li>
+          <li>Reinflate with shock pump to your pressure</li>
+          <li>Compress fork a few times to distribute lube</li>
+          <li>Check for smooth travel, no scraping, no leaks, no loose knocking</li>
+          <li>Check brake alignment before riding</li>
+        </ul>
+
+        <p class="small muted">
+          After first short ride, wipe stanchions and recheck for abnormal oil leakage.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="s12">
+      <div class="card-header">
+        <div class="step-num">12</div>
+        <h2>What NOT to open in a basic service</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Based on your exploded image, the upper corner assemblies and long internal cartridge/shaft groups are likely internal systems.
+        </p>
+        <ul class="dot">
+          <li>Do not randomly open top cap assemblies (top-right/top-center in your image)</li>
+          <li>Do not dismantle cartridge-looking rod assembly (lower-left) without exact manual</li>
+          <li>Do not mix internal shims/springs/small parts</li>
+        </ul>
+
+        <div class="zoom-buttons">
+          <button class="zoom-btn" onclick="openZoom('Top-right upper assembly (avoid for basic service)', 80, 14, 3.2, 'Likely upper cap assembly. Leave alone for a lower-leg clean/regrease.')">Top-right avoid area</button>
+          <button class="zoom-btn" onclick="openZoom('Lower-left internal rod assembly (avoid for basic service)', 17, 73, 2.8, 'Likely cartridge/rod internals area. Leave alone unless doing advanced service.')">Lower-left avoid area</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      If you want, next I can make a <b>version 2</b> with:
+      <br>• exact left/right labels (air side / damper side)
+      <br>• a checklist mode (tap to mark done)
+      <br>• your preferred oil/grease notes once you confirm your exact XCR model sticker
+    </p>
+  </div>
+
+  <!-- Quick nav -->
+  <div class="quick-nav">
+    <div class="quick-nav-inner">
+      <a href="#img-map">Image map</a>
+      <a href="#s0">Safety</a>
+      <a href="#s1">Tools</a>
+      <a href="#s5">Bottom bolts</a>
+      <a href="#s6">Remove lowers</a>
+      <a href="#s7">Clean</a>
+      <a href="#s8">Regrease</a>
+      <a href="#s9">Lube oil</a>
+      <a href="#s11">Check</a>
+    </div>
+  </div>
+
+  <!-- Zoom modal -->
+  <div class="modal" id="zoomModal" onclick="closeZoom(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title" id="zoomTitle">Zoom</div>
+        <button class="modal-close" onclick="closeZoom()">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="zoom-stage" id="zoomStage">
+          <img id="zoomImg" src="./fork_exploded.png" alt="Zoomed diagram region" />
+        </div>
+      </div>
+      <div class="modal-foot" id="zoomCaption">
+        Region explanation
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Change this if your file name is different.
+    // Example: "./xcr32_air_exploded.png"
+    const IMAGE_SRC = "./fork_exploded.png";
+
+    const main = document.getElementById("mainDiagram");
+    const zoomImg = document.getElementById("zoomImg");
+
+    main.src = IMAGE_SRC;
+    zoomImg.src = IMAGE_SRC;
+
+    function openZoom(title, xPercent, yPercent, scale, caption){
+      const modal = document.getElementById("zoomModal");
+      const titleEl = document.getElementById("zoomTitle");
+      const capEl = document.getElementById("zoomCaption");
+
+      titleEl.textContent = title;
+      capEl.textContent = caption || "";
+
+      // Translate trick:
+      // We keep image full size in the modal stage, then scale and shift so chosen point sits near center.
+      // xPercent/yPercent are percentages of the full image.
+      const tx = (50 - xPercent) * (scale / 1.0);
+      const ty = (50 - yPercent) * (scale / 1.0);
+
+      zoomImg.style.transform = `translate(${tx}%, ${ty}%) scale(${scale})`;
+
+      modal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeZoom(e){
+      if (e && e.target && !e.target.classList.contains("modal")) return;
+      const modal = document.getElementById("zoomModal");
+      modal.classList.remove("show");
+      document.body.style.overflow = "";
+      zoomImg.style.transform = "translate(0%,0%) scale(1)";
+    }
+  </script>
+</body>
+</html>
